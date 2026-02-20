@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\CategoryEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -21,6 +22,16 @@ class Sport extends Model
     'name',
     'image',
     'description',
+    'category',
+  ];
+
+  /**
+   * The attributes that should be cast.
+   *
+   * @var array<string, string>
+   */
+  protected $casts = [
+    'category' => CategoryEnum::class,
   ];
 
   /**

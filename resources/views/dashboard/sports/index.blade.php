@@ -21,6 +21,7 @@
         <thead>
           <tr>
             <th>Name</th>
+            <th>Category</th>
             <th>Description</th>
             <th>Like Count</th>
             <th>Actions</th>
@@ -35,6 +36,7 @@
                   <span class="text-primary-600 group-hover:underline">{{ $sport->name }}</span>
                 </a>
               </td>
+              <td>{{ $sport->category->label() }}</td>
               <td>{{ $sport->description }}</td>
               <td>{{ $sport->users_count }}</td>
               <td>

@@ -33,6 +33,21 @@
     @enderror
   </div>
 
+  <div>
+    <x-ui.label for="category" value="Category" />
+    <x-ui.select id="category" name="category">
+      @foreach (\App\Enums\CategoryEnum::cases() as $category)
+        <option value="{{ $category->value }}"
+          {{ old('category', $sport?->category?->value) == $category->value ? 'selected' : '' }}>
+          {{ $category->label() }}
+        </option>
+      @endforeach
+    </x-ui.select>
+    @error('category')
+      <x-ui.error message="{{ $message }}" />
+    @enderror
+  </div>
+
   <div class="flex justify-end col-span-full">
     <x-ui.button type="submit">
       <span>{{ strtoupper($method) === 'POST' ? 'Create' : 'Update' }} Sport</span>
