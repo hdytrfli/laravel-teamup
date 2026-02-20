@@ -1,6 +1,6 @@
-<section class="bg-primary-500 text-white rounded-3xl py-20">
-  <nav class="container grid xl:grid-cols-5 gap-6 items-start">
-    <div class="flex gap-4 flex-col lg:col-span-2">
+<section class="py-20 text-white bg-primary-500 rounded-3xl">
+  <nav class="container grid items-start gap-6 xl:grid-cols-5">
+    <div class="flex flex-col gap-4 lg:col-span-2">
       <a href={{ route('welcome') }}>
         <x-ui.logo />
       </a>
@@ -17,7 +17,7 @@
 
     <div class="flex flex-col gap-4">
       <h4 class="text-lg font-medium font-heading">Company</h4>
-      <ul class="flex flex-col text-sm gap-4 text-primary-100">
+      <ul class="flex flex-col gap-4 text-sm text-primary-100">
         <li><a href="#">Home</a></li>
         <li><a href="#">About</a></li>
         <li><a href="#">Contact</a></li>
@@ -27,7 +27,7 @@
 
     <div class="flex flex-col gap-4">
       <h4 class="text-lg font-medium font-heading">Resources</h4>
-      <ul class="flex flex-col text-sm gap-4 text-primary-100">
+      <ul class="flex flex-col gap-4 text-sm text-primary-100">
         <li><a href="#">Privacy Policy</a></li>
         <li><a href="#">Terms of Service</a></li>
         <li><a href="#">Support</a></li>

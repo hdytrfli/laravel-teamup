@@ -9,6 +9,6 @@
     </x-slot>
   </x-landing.hero>
 
-  <x-sport-grid />
+  <x-sport-grid :sports="$sports" />
 
 </x-landing-layout>
