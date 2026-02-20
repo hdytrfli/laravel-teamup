@@ -1,0 +1,15 @@
+.git
+.gitignore
+node_modules/
+.env
+.env.*
+
+bootstrap/cache/*.php
+database/database.sqlite
+storage/framework/cache/
+storage/framework/sessions/
+storage/framework/views/
+storage/logs/
+
+README.md
+*.md

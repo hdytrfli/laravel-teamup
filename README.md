@@ -22,6 +22,23 @@ Laravel TeamUp is an MVP web application built with Laravel to manage sports-rel
 
 ### Installation
 
+### Docker Method (Recommended)
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd laravel-teamup
+```
+
+2. Build and start the containers:
+```bash
+docker-compose up --build -d
+```
+
+3. The application will be available at [http://localhost:8000](http://localhost:8000)
+
+### Manual Installation
+
 1. Clone the repository:
 ```bash
 git clone <repository-url>
@@ -76,6 +93,8 @@ php artisan serve
 - Tailwind CSS
 - Vite
 - PostCSS
+- Docker
+- Docker Compose
 
 ## Contributing
 
