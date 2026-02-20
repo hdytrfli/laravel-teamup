@@ -1,19 +1,15 @@
 # Laravel TeamUp
 
-Laravel TeamUp is an MVP web application built with Laravel to manage sports-related content, clubs, and user interactions. The platform allows administrators to organize sports information, create content, manage clubs, and moderate comments.
+Laravel TeamUp is an MVP web application built with Laravel to manage sports-related content, clubs, and user interactions. The platform allows administrators to organize sports information, create content, manage clubs.
 
-![Screenshot](.github/assets/screnshot.webp)
+![Screenshot](.github/assets/screenshot.webp)
 
-## Features
+### Features
 
-- **Sports Management**: Create, edit, and delete sports categories with descriptions and images
-- **Content Management**: Add and manage articles, news, and other content related to each sport
-- **Club Management**: Organize sports clubs under specific sports categories  
-- **Comment System**: Manage user comments related to sports
-- **Admin Dashboard**: Centralized interface to manage all aspects of the platform
-- **User Authentication**: Built-in Laravel authentication system
-
-
+- **Sports CRUD**: Full create, read, update, delete functionality for sports management
+- **Related Content**: Manage clubs, articles, and comments associated with sports
+- **Admin Interface**: Basic administrative dashboard for content management
+- **Auth System**: Standard Laravel authentication and authorization
 
 ## Getting Started
 
@@ -22,7 +18,7 @@ Laravel TeamUp is an MVP web application built with Laravel to manage sports-rel
 - PHP >= 8.3
 - Composer
 - Node.js and npm (or pnpm)
-- MySQL or other compatible database
+- SQLite (default Laravel database)
 
 ### Installation
 
@@ -76,7 +72,7 @@ php artisan serve
 
 - Laravel 12.x
 - PHP 8.3+
-- MySQL
+- SQLite (default Laravel database)
 - Tailwind CSS
 - Vite
 - PostCSS
