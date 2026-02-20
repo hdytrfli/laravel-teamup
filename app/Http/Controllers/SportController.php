@@ -9,14 +9,23 @@ use App\Http\Requests\UpdateSportRequest;
 class SportController extends Controller
 {
   /**
-   * Display a listing of the resource.
+   * Display a listing of the resource for admin.
    */
   public function index()
   {
-    $sports = Sport::withCount('users')->get();
+    $query = Sport::withCount('users');
+
+    if (request()->has('category') && request('category') !== '') {
+      $query->where('category', request('category'));
+    }
+
+    $sports = $query->get();
+    $categories = \App\Enums\CategoryEnum::cases();
 
     return view('dashboard.sports.index', [
       'sports' => $sports,
+      'categories' => $categories,
+      'selected' => request('category', ''),
     ]);
   }
 

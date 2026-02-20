@@ -8,12 +8,25 @@
         Manage the sports, clubs, contents, and comments for your sports.
       </x-slot>
 
-      <a href="{{ route('admin.sports.create') }}">
-        <x-ui.button variant="primary" class="ml-auto">
-          <span>Add Sport</span>
-          <i data-lucide="plus"></i>
-        </x-ui.button>
-      </a>
+      <div class="flex w-full gap-4 ml-auto">
+        <div class="flex items-center max-w-sm gap-2">
+          <x-ui.select id="category-filter">
+            <option value="">All Categories</option>
+            @foreach ($categories as $category)
+              <option value="{{ $category->value }}" @selected($category->value === $selected)>
+                {{ $category->label() }}
+              </option>
+            @endforeach
+          </x-ui.select>
+        </div>
+
+        <a href="{{ route('admin.sports.create') }}" class="text-nowrap">
+          <x-ui.button variant="primary">
+            <span>Add Sport</span>
+            <i data-lucide="plus"></i>
+          </x-ui.button>
+        </a>
+      </div>
     </x-ui.header>
 
     <div class="relative w-full overflow-auto content rounded-xl">
@@ -94,4 +107,27 @@
       </form>
     </x-modal>
   </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const categoryFilter = document.getElementById('category-filter');
+
+      categoryFilter.addEventListener('change', function() {
+        const selectedValue = this.value;
+        let url = new URL(window.location);
+
+        if (selectedValue) {
+          url.searchParams.set('category', selectedValue);
+          // Reset to first page when applying filter
+          url.searchParams.set('page', '1');
+        } else {
+          url.searchParams.delete('category');
+          // Also remove page parameter if resetting filter
+          url.searchParams.delete('page');
+        }
+
+        window.location.href = url.toString();
+      });
+    });
+  </script>
 </x-app-layout>
